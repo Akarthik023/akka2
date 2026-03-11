@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy 28th Birthday! 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --rose: #e8637a; --blush: #f7c5d0; --cream: #fff8f0; --gold: #c9965a; --deep: #2a1525; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cormorant Garamond', serif; background: var(--cream); color: var(--deep); overflow-x: hidden; }
+
+    .confetti-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .dot { position: absolute; border-radius: 50%; animation: fall linear infinite; opacity: 0.7; }
+    @keyframes fall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 0.8; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+
+    .nav-dots { position: fixed; right: 24px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; z-index: 100; }
+    .nav-dots a { width: 12px; height: 12px; border-radius: 50%; background: var(--blush); border: 2px solid var(--rose); transition: background 0.3s, transform 0.3s; display: block; }
+    .nav-dots a:hover, .nav-dots a.active { background: var(--rose); transform: scale(1.3); }
+
+    section { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+
+    /* PAGE 1 */
+    #page1 { background: linear-gradient(145deg, #fff0f5 0%, #fff8f0 60%, #fce4ec 100%); flex-direction: column; text-align: center; padding: 60px 20px; }
+    .badge { font-size: 0.85rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+    .wish-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 10vw, 7rem); line-height: 1.05; color: var(--rose); text-shadow: 3px 3px 0 #f7c5d0; animation: floatIn 1.2s cubic-bezier(.22,1,.36,1) both; }
+    .wish-name { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 7vw, 5rem); font-style: italic; color: var(--gold); animation: floatIn 1.4s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes floatIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    .divider { margin: 28px auto; width: 120px; height: 2px; background: linear-gradient(90deg, transparent, var(--rose), transparent); }
+    .wish-message { font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 300; line-height: 1.8; max-width: 600px; color: #6b3a4a; animation: floatIn 1.8s both; }
+    .age-circle { margin: 36px auto 0; width: 130px; height: 130px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 0 12px #fce4ec, 0 0 0 14px var(--blush); display: flex; flex-direction: column; align-items: center; justify-content: center; animation: floatIn 2s both, sway 8s ease-in-out infinite alternate; }
+    @keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+    .age-circle .num { font-family: 'Playfair Display', serif; font-size: 3rem; color: #fff; line-height: 1; }
+    .age-circle .label { font-size: 0.75rem; color: #fce4ec; letter-spacing: 0.2em; text-transform: uppercase; }
+    .scroll-hint { margin-top: 60px; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rose); opacity: 0.7; animation: bounce 2s ease-in-out infinite; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+    /* PAGE 2 */
+    #page2 { background: linear-gradient(160deg, #2a1525 0%, #4a1535 60%, #6b2040 100%); flex-direction: column; text-align: center; padding: 60px 20px; }
+    .surprise-label { font-size: 0.85rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--blush); margin-bottom: 16px; }
+    .surprise-heading { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 4vw, 3rem); color: var(--blush); margin-bottom: 40px; text-shadow: 2px 2px 20px rgba(232,99,122,0.4); }
+
+    /* GIFT */
+    .gift-wrap { position: relative; display: inline-block; cursor: pointer; margin-bottom: 50px; }
+    .gift-box { width: 140px; height: 130px; background: var(--rose); border-radius: 10px; position: relative; box-shadow: 0 20px 60px rgba(232,99,122,0.5); transition: transform 0.3s; }
+    .gift-box::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 20px; height: 100%; background: rgba(255,255,255,0.25); border-radius: 4px; }
+    .gift-box::after { content: ''; position: absolute; top: 50%; left: 0; transform: translateY(-50%); height: 20px; width: 100%; background: rgba(255,255,255,0.25); border-radius: 4px; }
+    .gift-lid { width: 160px; height: 36px; background: #c9384e; border-radius: 8px; position: absolute; top: -20px; left: -10px; box-shadow: 0 -4px 20px rgba(0,0,0,0.2); transition: transform 0.6s cubic-bezier(.22,1,.36,1), opacity 0.4s; }
+    .gift-bow { position: absolute; top: -52px; left: 50%; transform: translateX(-50%); font-size: 2.2rem; transition: transform 0.6s, opacity 0.4s; }
+    .gift-wrap:hover .gift-box { transform: scale(1.05); }
+    .gift-wrap.opened .gift-lid { transform: translateY(-80px) rotate(-15deg); opacity: 0; }
+    .gift-wrap.opened .gift-bow { transform: translateX(-50%) translateY(-80px) rotate(20deg); opacity: 0; }
+    .click-text { display: block; margin-top: 18px; font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blush); opacity: 0.8; }
+
+    /* REVEAL */
+    .reveal-container { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 980px; }
+    .reveal-container.visible { display: flex; animation: popIn 0.7s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+    .reveal-title { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1.4rem, 3vw, 2.2rem); color: var(--blush); margin-bottom: 30px; }
+
+    /* PHOTO GRID */
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; width: 100%; padding: 0 10px; }
+    .photo-item { position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 1/1; cursor: pointer; border: 3px solid rgba(232,99,122,0.35); box-shadow: 0 8px 30px rgba(0,0,0,0.4); transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; animation: gridFadeIn 0.5s both; }
+    .photo-item:hover { transform: scale(1.06) translateY(-4px); box-shadow: 0 20px 50px rgba(232,99,122,0.5); border-color: var(--rose); }
+    .photo-item:nth-child(1)  { animation-delay: 0.05s; }
+    .photo-item:nth-child(2)  { animation-delay: 0.10s; }
+    .photo-item:nth-child(3)  { animation-delay: 0.15s; }
+    .photo-item:nth-child(4)  { animation-delay: 0.20s; }
+    .photo-item:nth-child(5)  { animation-delay: 0.25s; }
+    .photo-item:nth-child(6)  { animation-delay: 0.30s; }
+    .photo-item:nth-child(7)  { animation-delay: 0.35s; }
+    .photo-item:nth-child(8)  { animation-delay: 0.40s; }
+    .photo-item:nth-child(9)  { animation-delay: 0.45s; }
+    .photo-item:nth-child(10) { animation-delay: 0.50s; }
+    @keyframes gridFadeIn { from { opacity: 0; transform: scale(0.8) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+    .photo-item:hover img { transform: scale(1.08); }
+
+    /* LIGHTBOX */
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(20,5,15,0.93); backdrop-filter: blur(6px); align-items: center; justify-content: center; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 88vw; max-height: 85vh; border-radius: 12px; border: 4px solid var(--rose); box-shadow: 0 0 80px rgba(232,99,122,0.4); animation: popIn 0.35s cubic-bezier(.22,1,.36,1); }
+    .lb-close { position: absolute; top: 22px; right: 28px; font-size: 2.4rem; color: var(--blush); cursor: pointer; line-height: 1; transition: color 0.2s, transform 0.2s; }
+    .lb-close:hover { color: var(--rose); transform: scale(1.2); }
+    .lb-arrow { position: absolute; top: 50%; transform: translateY(-50%); font-size: 3rem; color: var(--blush); cursor: pointer; padding: 12px; transition: color 0.2s; user-select: none; }
+    .lb-arrow:hover { color: var(--rose); }
+    .lb-prev { left: 14px; }
+    .lb-next { right: 14px; }
+    .lb-counter { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: var(--blush); font-size: 0.9rem; letter-spacing: 0.15em; opacity: 0.7; }
+
+    .hearts { font-size: 1.8rem; letter-spacing: 8px; margin-top: 28px; animation: pulse 1.5s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+    footer { text-align: center; padding: 24px; font-size: 0.8rem; color: #999; background: var(--cream); position: relative; z-index: 1; }
+  </style>
+</head>
+<body>
+
+<div class="confetti-wrap" id="confetti"></div>
+
+<nav class="nav-dots">
+  <a href="#page1" class="active"></a>
+  <a href="#page2"></a>
+</nav>
+
+<!-- ═══ PAGE 1 ═══ -->
+<section id="page1">
+  <div class="badge">✨ A special celebration ✨</div>
+  <h1 class="wish-title">Happy Birthday</h1>
+  <h2 class="wish-name">Sathiya</h2>
+  <div class="divider"></div>
+  <p class="wish-message">
+    thanks for being with me in all situtaion
+    Today you turn 28 — and every single year you get more
+    incredible, more radiant, and more wonderful. You are my
+    best friend, my confidante, and the greatest sister anyone
+    could ask for. Wishing you a day as magical as you are! 🌸
+  </p>
+  <div class="age-circle">
+    <span class="num">28</span>
+    <span class="label">years</span>
+  </div>
+  <p class="scroll-hint">↓ scroll for a surprise ↓</p>
+</section>
+
+<!-- ═══ PAGE 2 ═══ -->
+<section id="page2">
+  <p class="surprise-label">🎁 Something special awaits</p>
+  <h2 class="surprise-heading">Click the gift to reveal your surprise!</h2>
+
+  <div class="gift-wrap" id="giftWrap" onclick="openGift()">
+    <div class="gift-bow">🎀</div>
+    <div class="gift-lid"></div>
+    <div class="gift-box"></div>
+    <span class="click-text">tap to open</span>
+  </div>
+
+  <div class="reveal-container" id="revealArea">
+    <p class="reveal-title">Our most beautiful memories together 💕</p>
+
+    <div class="photo-grid">
+
+      <!-- PHOTO 1 -->
+      <div class="photo-item" onclick="openLightbox(0)">
+        <img src="photo1.jpeg" alt="Memory 1" />
+      </div>
+
+      <!-- PHOTO 2 -->
+      <div class="photo-item" onclick="openLightbox(1)">
+        <img src="photo2.jpeg" alt="Memory 2" />
+      </div>
+
+      <!-- PHOTO 3 -->
+      <div class="photo-item" onclick="openLightbox(2)">
+        <img src="photo3.jpeg" alt="Memory 3" />
+      </div>
+
+      <!-- PHOTO 4 -->
+      <div class="photo-item" onclick="openLightbox(3)">
+        <img src="photo4.jpeg" alt="Memory 4" />
+      </div>
+
+      <!-- PHOTO 5 -->
+      <div class="photo-item" onclick="openLightbox(4)">
+        <img src="photo5.jpeg" alt="Memory 5" />
+      </div>
+
+      <!-- PHOTO 6 -->
+      <div class="photo-item" onclick="openLightbox(5)">
+        <img src="photo6.jpeg" alt="Memory 6" />
+      </div>
+
+      <!-- PHOTO 7 -->
+      <div class="photo-item" onclick="openLightbox(6)">
+        <img src="photo7.jpeg" alt="Memory 7" />
+      </div>
+
+      <!-- PHOTO 8 -->
+      <div class="photo-item" onclick="openLightbox(7)">
+        <img src="photo8.jpeg" alt="Memory 8" />
+      </div>
+
+      <!-- PHOTO 9 -->
+      <div class="photo-item" onclick="openLightbox(8)">
+        <img src="photo9.jpeg" alt="Memory 9" />
+      </div>
+
+      <!-- PHOTO 10 -->
+      <div class="photo-item" onclick="openLightbox(9)">
+        <img src="photo10.jpeg" alt="Memory 10" />
+      </div>
+
+    </div>
+    <div class="hearts">♥ ♥ ♥</div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <span class="lb-close" onclick="closeLightbox()">✕</span>
+  <span class="lb-arrow lb-prev" onclick="changePhoto(-1)">‹</span>
+  <img id="lightboxImg" src="" alt="Memory" />
+  <span class="lb-arrow lb-next" onclick="changePhoto(1)">›</span>
+  <span class="lb-counter" id="lbCounter"></span>
+</div>
+
+<footer>Made with 💕 for the most wonderful birthday girl</footer>
+
+<script>
+  // CONFETTI
+  const colors = ['#e8637a','#f7c5d0','#c9965a','#fce4ec','#ff9eb5'];
+  const cWrap = document.getElementById('confetti');
+  for (let i = 0; i < 45; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot';
+    d.style.cssText = `left:${Math.random()*100}%;background:${colors[i%colors.length]};width:${6+Math.random()*10}px;height:${6+Math.random()*10}px;animation-duration:${4+Math.random()*6}s;animation-delay:${Math.random()*6}s;`;
+    cWrap.appendChild(d);
+  }
+
+  // GIFT
+  function openGift() {
+    const g = document.getElementById('giftWrap');
+    if (g.classList.contains('opened')) return;
+    g.classList.add('opened');
+    setTimeout(() => document.getElementById('revealArea').classList.add('visible'), 600);
+  }
+
+  // LIGHTBOX
+  let currentIdx = 0;
+  function getImgs() { return Array.from(document.querySelectorAll('.photo-item img')); }
+
+  function openLightbox(idx) {
+    const imgs = getImgs();
+    if (!imgs.length) return;
+    currentIdx = idx;
+    showLb(imgs);
+  }
+
+  function showLb(imgs) {
+    document.getElementById('lightboxImg').src = imgs[currentIdx].src;
+    document.getElementById('lbCounter').textContent = `${currentIdx + 1} / ${imgs.length}`;
+    document.getElementById('lightbox').classList.add('open');
+  }
+
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+  function changePhoto(dir) {
+    const imgs = getImgs();
+    currentIdx = (currentIdx + dir + imgs.length) % imgs.length;
+    showLb(imgs);
+  }
+
+  document.getElementById('lightbox').addEventListener('click', e => { if (e.target === e.currentTarget) closeLightbox(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') changePhoto(1);
+    if (e.key === 'ArrowLeft') changePhoto(-1);
+  });
+
+  // NAV DOTS
+  const secs = document.querySelectorAll('section');
+  const dots = document.querySelectorAll('.nav-dots a');
+  secs.forEach(s => new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      dots.forEach(d => d.classList.remove('active'));
+      dots[Array.from(secs).indexOf(s)]?.classList.add('active');
+    }
+  }, { threshold: 0.5 }).observe(s));
+</script>
+</body>
+</html>
